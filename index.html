@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lời chúc 20/10</title>
+    <style>
+        /* --- Phần CSS --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fce4ec; /* Màu nền hồng nhạt */
+            overflow: hidden; /* Ẩn thanh cuộn do các vật thể rơi */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Nút bấm hình lá thư */
+        .mail-button {
+            font-size: 24px;
+            padding: 20px 40px;
+            background-color: #ff80ab; /* Màu hồng đậm */
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s;
+        }
+
+        .mail-button:hover {
+            transform: scale(1.1);
+        }
+
+        /* Hộp thông điệp (Modal) - bị ẩn lúc đầu */
+        .modal {
+            display: none; /* Ẩn đi lúc đầu */
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); /* Lớp nền mờ */
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            width: 80%;
+            max-width: 500px;
+            text-align: center;
+            animation: fadeIn 0.5s;
+        }
+
+        /* Hoạt ảnh cho hộp thông điệp */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .close-button {
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        .modal-content img {
+            max-width: 55%;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        /* Hiệu ứng vật thể rơi (lá thư, hoa) */
+        .falling-item {
+            position: absolute;
+            top: -50px; /* Bắt đầu từ bên trên màn hình */
+            font-size: 24px;
+            animation: fall linear infinite;
+        }
+
+        /* Định nghĩa hoạt ảnh rơi */
+        @keyframes fall {
+            to {
+                transform: translateY(105vh); /* Rơi xuống dưới màn hình */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <button class="mail-button" id="openMail">Bấm vào đây nhé!</button>
+    </div>
+
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="closeMail">&times;</span>
+            <h2>Chúc mừng 20/10!</h2>
+            <img src="https://cdnv2.tgdd.vn/bhx-static/bhx/News/Images/2025/09/21/1583228/image36_202509212332589764.jpg" alt="Hình ảnh chúc mừng">
+            <p>Không chúc cậu giàu có, chỉ chúc cậu bình yên.Không chúc cậu lộng lẫy chỉ chúc cậu không muộn phiền</p>
+        </div>
+    </div>
+
+    <script>
+        // --- Phần JavaScript ---
+
+        // 1. Logic để Bật/Tắt hộp thông điệp
+        var modal = document.getElementById("messageModal");
+        var openBtn = document.getElementById("openMail");
+        var closeBtn = document.getElementById("closeMail");
+
+        // Khi bấm nút "Bấm vào đây"
+        openBtn.onclick = function() {
+            modal.style.display = "flex"; // Hiện hộp thông điệp
+        }
+
+        // Khi bấm nút "X" (đóng)
+        closeBtn.onclick = function() {
+            modal.style.display = "none"; // Ẩn hộp thông điệp
+        }
+
+        // Khi bấm ra ngoài nền mờ
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none"; // Ẩn hộp thông điệp
+            }
+        }
+
+        // 2. Logic tạo hiệu ứng rơi
+        function createFallingItem() {
+            const items = ['💌', '🌸', '💖', '🎁', '🎉'];
+            const item = document.createElement('div');
+            item.classList.add('falling-item');
+            
+            // Chọn ngẫu nhiên một biểu tượng
+            item.innerText = items[Math.floor(Math.random() * items.length)];
+            
+            // Vị trí rơi ngẫu nhiên theo chiều ngang
+            item.style.left = Math.random() * 100 + 'vw';
+            
+            // Thời gian rơi ngẫu nhiên
+            let duration = Math.random() * 5 + 5; // Từ 5 đến 10 giây
+            item.style.animationDuration = duration + 's';
+
+            // Kích thước ngẫu nhiên
+            item.style.fontSize = Math.random() * 20 + 15 + 'px';
+
+            // Độ trễ ngẫu nhiên
+            item.style.animationDelay = Math.random() * 5 + 's';
+            
+            document.body.appendChild(item);
+
+            // Xóa vật thể sau khi rơi xong để tiết kiệm bộ nhớ
+            setTimeout(() => {
+                item.remove();
+            }, duration * 1000 + 5000);
+        }
+
+        // Tạo 30 vật thể rơi
+        for (let i = 0; i < 30; i++) {
+            createFallingItem();
+        }
+    </script>
+
+</body>
+</html>
